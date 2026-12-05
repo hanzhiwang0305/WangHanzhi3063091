@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 300" role="img" aria-labelledby="avTitle">
+  <title id="avTitle">王翰芝的插画头像</title>
+  <defs>
+    <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#433b4b"/>
+      <stop offset="1" stop-color="#2d2734"/>
+    </linearGradient>
+    <linearGradient id="lap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a3641"/>
+      <stop offset="1" stop-color="#161d24"/>
+    </linearGradient>
+  </defs>
+
+  <!-- hair silhouette, behind everything -->
+  <path d="M80 106 Q78 38 130 38 Q182 38 180 106 L184 158 Q185 178 166 180 L160 148 L100 148 L94 180 Q75 178 76 158 Z"
+        fill="#241f2a" stroke="#fffdf8" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- shoulders / blazer -->
+  <path d="M58 300 L58 246 Q60 217 92 207 L114 199 L146 199 L168 207 Q200 217 202 246 L202 300 Z"
+        fill="url(#suit)" stroke="#fffdf8" stroke-width="5" stroke-linejoin="round"/>
+  <!-- shirt -->
+  <path d="M111 202 L130 220 L149 202 L155 300 L105 300 Z" fill="#f8f1e4"/>
+  <!-- lapels -->
+  <path d="M111 202 L130 221 L116 248 L102 208 Z" fill="#28232e"/>
+  <path d="M149 202 L130 221 L144 248 L158 208 Z" fill="#28232e"/>
+  <!-- collar -->
+  <path d="M111 199 L130 214 L149 199 L143 188 L130 198 L117 188 Z" fill="#fdf7ea"/>
+
+  <!-- neck -->
+  <path d="M116 146 H144 V184 Q130 194 116 184 Z" fill="#eec29d"/>
+
+  <!-- face -->
+  <ellipse cx="130" cy="111" rx="43" ry="48" fill="#f4c9a6"/>
+  <!-- ears -->
+  <ellipse cx="87" cy="116" rx="7" ry="11" fill="#f0bd99"/>
+  <ellipse cx="173" cy="116" rx="7" ry="11" fill="#f0bd99"/>
+
+  <!-- bangs -->
+  <path d="M87 103 Q85 54 130 54 Q175 54 173 103 Q165 84 148 82 Q136 64 118 80 Q105 82 87 103 Z" fill="#241f2a"/>
+  <path d="M87 103 Q80 130 86 156 L96 150 Q90 126 94 105 Z" fill="#241f2a"/>
+  <path d="M173 103 Q180 130 174 156 L164 150 Q170 126 166 105 Z" fill="#241f2a"/>
+  <!-- hair highlight -->
+  <path d="M118 62 Q142 56 158 72" fill="none" stroke="#3e3549" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- brows -->
+  <path d="M104 97 Q112 92 120 97" fill="none" stroke="#4a3540" stroke-width="3" stroke-linecap="round"/>
+  <path d="M140 97 Q148 92 156 97" fill="none" stroke="#4a3540" stroke-width="3" stroke-linecap="round"/>
+  <!-- eyes -->
+  <path d="M103 111 Q111 103 119 111 Q111 119 103 111 Z" fill="#2c2431"/>
+  <path d="M141 111 Q149 103 157 111 Q149 119 141 111 Z" fill="#2c2431"/>
+  <circle cx="108" cy="109" r="2" fill="#fff"/>
+  <circle cx="146" cy="109" r="2" fill="#fff"/>
+  <!-- nose -->
+  <path d="M129 113 Q126 124 133 125" fill="none" stroke="#d79c79" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- smile -->
+  <path d="M119 135 Q130 144 142 134" fill="none" stroke="#a95c55" stroke-width="3" stroke-linecap="round"/>
+  <!-- blush -->
+  <ellipse cx="101" cy="129" rx="9" ry="5" fill="#eda58d" opacity=".5"/>
+  <ellipse cx="159" cy="129" rx="9" ry="5" fill="#eda58d" opacity=".5"/>
+  <!-- earrings -->
+  <circle cx="87" cy="131" r="3.4" fill="#d9a85c"/>
+  <circle cx="173" cy="131" r="3.4" fill="#d9a85c"/>
+
+  <!-- waving arm -->
+  <path d="M76 246 Q55 214 58 184" fill="none" stroke="#3a3441" stroke-width="25" stroke-linecap="round"/>
+  <path d="M57 189 Q48 174 55 162 Q62 151 72 159 L82 175 L84 190 Q75 201 63 198 Q58 196 57 189 Z" fill="#f4c9a6"/>
+  <path d="M63 160 Q61 146 68 145 Q75 144 76 157" fill="none" stroke="#f4c9a6" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M72 158 Q71 143 78 143 Q85 143 84 156" fill="none" stroke="#f4c9a6" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M81 164 Q84 151 90 153 Q96 155 92 168" fill="none" stroke="#f4c9a6" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- laptop arm -->
+  <path d="M188 248 Q203 240 210 226" fill="none" stroke="#3a3441" stroke-width="23" stroke-linecap="round"/>
+  <path d="M208 226 Q214 216 222 222 Q228 229 220 236 L212 243 Q204 238 208 226 Z" fill="#f4c9a6"/>
+
+  <!-- laptop -->
+  <g transform="rotate(7 190 238)">
+    <rect x="151" y="204" width="88" height="58" rx="5" fill="url(#lap)" stroke="#fffdf8" stroke-width="4"/>
+    <rect x="158" y="211" width="74" height="44" rx="2" fill="#1d2731" stroke="#4d5b66" stroke-width="1.5"/>
+    <path d="M164 242 L175 233 L184 238 L196 224 L208 228 L218 219" fill="none" stroke="#f0d7a8" stroke-width="2.4"/>
+    <path d="M164 231 H190 M164 237 H181" stroke="#7fd8cf" stroke-width="1.8" opacity=".75"/>
+    <path d="M143 262 H248 L240 271 H151 Z" fill="#cfd6d8" stroke="#fffdf8" stroke-width="4"/>
+  </g>
+  <!-- hand resting on laptop -->
+  <path d="M212 239 Q220 237 222 244 Q222 250 213 251 L203 253 Q200 245 206 240 Z" fill="#f4c9a6"/>
+</svg>

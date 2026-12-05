@@ -1,0 +1,17 @@
+# 未参与站点运行的原始录像（根目录）
+/*.mp4
+
+# 根目录的 CV PDF 副本；站点使用的是 assets/cv/
+/*.pdf
+
+# 旧版截图与过程归档（仓库只保留 round2 / round3）
+/preview/final/
+/preview/archive-1203/
+
+# 内部设计任务单（不对外）
+/设计修改要求*.md
+
+# 系统与编辑器杂物
+.DS_Store
+Thumbs.db
+desktop.ini
