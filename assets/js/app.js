@@ -757,7 +757,7 @@
       return '<article class="entry">' +
         '<p class="entry-period">' + esc(it.period) + '</p>' +
         '<div class="entry-head"><h3 class="entry-title">' + esc(it.school) + '</h3><span class="entry-place">' + esc(it.place) + '</span></div>' +
-        '<p class="entry-sub">' + esc(it.degree) + (it.gpa ? '<span class="entry-gpa">GPA ' + esc(it.gpa) + '</span>' : '') + '</p>' +
+        '<p class="entry-sub">' + esc(it.degree) + '</p>' +
         '<p class="entry-courses"><b>' + esc(T('courses')) + '</b>' + esc(it.courses) + '</p>' +
       '</article>';
     }).join('') + '</div>';
@@ -974,7 +974,7 @@
       edu.items.map(function (it) {
         return '<div class="r-entry"><p class="r-period">' + esc(it.period) + '</p>' +
           '<div class="r-org"><h3>' + esc(it.school) + '</h3><span>' + esc(it.place) + '</span></div>' +
-          '<p class="r-sub">' + esc(it.degree) + (it.gpa ? ' · GPA ' + esc(it.gpa) : '') + '</p>' +
+          '<p class="r-sub">' + esc(it.degree) + '</p>' +
           '<p class="r-courses">' + esc(it.courses) + '</p></div>';
       }).join('') + '</section>';
 

@@ -5,9 +5,9 @@ window.CV = {
   meta: {
     nameZh: '王翰芝',
     nameEn: 'WANG HANZHI',
-    roleZh: '艺术科技 · 品牌体验 · 前端开发 ｜ 香港',
-    roleEn: 'Art Technology · Brand Experience · Front-end Development | Hong Kong',
-    kickerZh: '艺术 · 技术 · 商业',
+    roleZh: '艺术科技 · 经济金融 · 品牌体验 · 前端开发 ｜ 香港',
+    roleEn: 'Art Technology · Economics & Finance · Brand Experience · Front-end Development | Hong Kong',
+    kickerZh: '艺术 · 科技 · 商业',
     kickerEn: 'ART · TECHNOLOGY · BUSINESS',
     email: 'hanzhiwang2@ln.hk',
     phone: '+86 183 0286 5453',
@@ -58,7 +58,6 @@ window.CV = {
       phone: '电话',
       present: '至今',
       courses: '主修课程',
-      gpa: 'GPA',
       related: '相关硬件实验记录',
       relatedNote: '七段数码管与 8×8 LED 点阵的 Arduino 实拍，不是检测系统本体。',
       mapRoute: '学习轨迹 · 东亚',
@@ -78,7 +77,7 @@ window.CV = {
       contactCta: '写信给我',
       contactNote: '欢迎交流艺术科技、品牌与前端体验相关的工作与项目。',
       resumeTitle: '个人简历',
-      resumeSub: '王翰芝 · 艺术技术与商业',
+      resumeSub: '王翰芝 · 艺术科技与商业',
       print: '打印 / 存为 PDF',
       backTop: '回到塔顶',
       noWebgl: '当前浏览器没有启用 WebGL，先以文字版展示简历。',
@@ -138,7 +137,6 @@ window.CV = {
       phone: 'Phone',
       present: 'Present',
       courses: 'Selected courses',
-      gpa: 'GPA',
       related: 'Related hardware experiments',
       relatedNote: 'Arduino clips of a seven-segment display and an 8×8 LED matrix; not the detection system itself.',
       mapRoute: 'Study route · East Asia',
@@ -232,9 +230,9 @@ window.CV = {
       zh: {
         eyebrow: '个人简介',
         title: '把商业、数据与互动体验放在一起。',
-        lead: '经济学与金融学学士，做过前端开发、证券客户经理与国际贸易。现在想把艺术、技术和商业接到一起。',
+        lead: '艺术科技与商业学硕士，经济学与金融学学士，做过前端开发、证券客户经理与国际贸易。现在想把艺术、技术和商业接到一起。',
         facts: [
-          { k: '现在', v: '岭南大学 · 艺术技术与商业 理学硕士' },
+          { k: '现在', v: '岭南大学 · 艺术科技与商业 理学硕士' },
           { k: '此前', v: '大邱大学 · 经济学与金融学 学士' },
           { k: '关注', v: '互动艺术、前端体验、艺术金融' }
         ],
@@ -243,7 +241,7 @@ window.CV = {
       en: {
         eyebrow: 'Profile',
         title: 'Business, data, and interactive experiences — in one place.',
-        lead: 'BA in Economics and Finance, with experience in front-end development, securities client management, and international trade. Now working on bringing art, technology and business together.',
+        lead: 'Master of Science in Arts Technology and Business, BA in Economics and Finance, with experience in front-end development, securities client management, and international trade. Now working on bringing art, technology and business together.',
         facts: [
           { k: 'Now', v: 'MSc, Arts Technology and Business · Lingnan University' },
           { k: 'Before', v: 'BA, Economics and Finance · Daegu University' },
@@ -257,14 +255,13 @@ window.CV = {
       zh: {
         eyebrow: '教育背景',
         title: '三所学校，三条路径。',
-        lead: '从物联网到经济学，再到艺术技术与商业。',
+        lead: '从物联网到经济学，再到艺术科技与商业。',
         items: [
           {
             period: '2026.08 — 至今',
             school: '岭南大学',
             place: '香港',
-            degree: '艺术技术与商业 · 理学硕士',
-            gpa: '',
+            degree: '艺术科技与商业 · 理学硕士',
             courses: '中西方艺术史、艺术会计与财务、艺科融合、设计思维与创新、互动艺术与科技、艺术与技术：从 AI 到 NFTs'
           },
           {
@@ -272,7 +269,6 @@ window.CV = {
             school: '大邱大学',
             place: '韩国',
             degree: '经济学与金融学 · 学士',
-            gpa: '78.68',
             courses: '宏观经济学、微观经济学、金融投资组合分析、经济统计学、金融投资、技术经济学'
           },
           {
@@ -280,7 +276,6 @@ window.CV = {
             school: '成都锦城学院',
             place: '成都',
             degree: '物联网应用技术 · 专科文凭',
-            gpa: '78.37',
             courses: '数据可视化项目实践、大数据技术基础、数据结构、C 语言程序设计、数据库系统原理'
           }
         ]
@@ -295,7 +290,6 @@ window.CV = {
             school: 'Lingnan University',
             place: 'Hong Kong',
             degree: 'MSc in Arts Technology and Business',
-            gpa: '',
             courses: 'History of art in China and the West, Artistic accounting and finance, Art and science integration, Design thinking and innovation, Interactive art and technology, Art and technology: from AI to NFTs'
           },
           {
@@ -303,7 +297,6 @@ window.CV = {
             school: 'Daegu University',
             place: 'South Korea',
             degree: 'BA in Economics and Finance',
-            gpa: '78.68',
             courses: 'Macroeconomics, Microeconomics, Financial portfolio analysis, Statistics for economics, Financial investment, Technical economics'
           },
           {
@@ -311,7 +304,6 @@ window.CV = {
             school: 'Chengdu Jincheng College',
             place: 'Chengdu',
             degree: 'Junior College Diploma in IoT Application Technology',
-            gpa: '78.37',
             courses: 'Data visualisation project practice, Big data technology foundation, Data structures, C programming, Principles of database systems'
           }
         ]

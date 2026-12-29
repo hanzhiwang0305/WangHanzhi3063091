@@ -1002,20 +1002,6 @@ html[data-theme="night"] .mini-btn:hover { background: rgba(255, 255, 255, 0.06)
   letter-spacing: 0.02em;
   color: var(--ink);
 }
-.entry-gpa {
-  display: inline-flex;
-  align-items: center;
-  height: 20px;
-  padding: 0 7px;
-  margin-left: 7px;
-  border-radius: 5px;
-  background: rgba(181, 47, 69, 0.08);
-  color: var(--crimson);
-  font-family: var(--font-mono);
-  font-size: 8.5px;
-  letter-spacing: 0.04em;
-  vertical-align: 2px;
-}
 .entry-courses {
   margin: 9px 0 0;
   font-size: 13px;
