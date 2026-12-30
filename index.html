@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="day" data-lang="zh">
+<html lang="zh-Hant" data-theme="day" data-lang="zh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>王翰芝 · 3D 个人简历 | Wang Hanzhi</title>
-<meta name="description" content="王翰芝的个人简历：艺术科技与商业硕士在读，经济学与金融学背景，前端开发、证券与国际贸易经历。一座可以开着车逛的低多边形 3D 小镇。">
+<title>王翰芝 · 3D 個人簡歷 | Wang Hanzhi</title>
+<meta name="description" content="王翰芝的個人簡歷：嶺南大學藝術科技與商業理學碩士在讀，大邱大學經濟學與金融學學士；累積出口銷售、證券客戶服務、前端開發及 3D 遊戲美術經驗，具中英雙語口譯能力。一座可以開着車逛的低多邊形 3D 小鎮。">
 <meta name="theme-color" content="#e7eef0">
-<meta property="og:title" content="王翰芝 · 3D 个人简历">
-<meta property="og:description" content="开着红色小车，逛一座低多边形 3D 简历小镇。">
+<meta property="og:title" content="王翰芝 · 3D 個人簡歷">
+<meta property="og:description" content="開着紅色小車，逛一座低多邊形 3D 簡歷小鎮。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b52f45'/%3E%3Cpath d='M32 12a20 20 0 1 0 20 20' fill='none' stroke='%23f6efe2' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23f6efe2'/%3E%3C/svg%3E">
 <link rel="preload" href="vendor/three.min.js" as="script">
@@ -57,7 +57,7 @@
 
 <div id="app" class="app">
   <div class="scene-wrap">
-    <canvas id="scene" role="img" aria-label="低多边形 3D 螺旋小镇，红色小车沿路巡游">低多边形 3D 螺旋小镇：红色小车沿螺旋路巡游，点击店铺查看简历。</canvas>
+    <canvas id="scene" role="img" aria-label="低多邊形 3D 螺旋小鎮，紅色小車沿路巡遊">低多邊形 3D 螺旋小鎮：紅色小車沿螺旋路巡遊，點擊店鋪查看簡歷。</canvas>
     <div class="scene-scrim" aria-hidden="true"></div>
     <div class="scene-vignette" aria-hidden="true"></div>
     <div class="scene-grain" aria-hidden="true"></div>
@@ -65,13 +65,13 @@
 
   <div class="ui" id="ui">
     <header class="topbar">
-      <button class="brand" type="button" data-action="home" aria-label="回到俯瞰视角">
+      <button class="brand" type="button" data-action="home" aria-label="回到俯瞰視角">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 40 40"><path d="M20 6a14 14 0 1 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 13a7 7 0 1 0 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".55"/><circle cx="20" cy="20" r="2.2" fill="currentColor"/></svg>
         </span>
         <span class="brand-text">
           <strong id="brandName">王翰芝</strong>
-          <small id="brandSub">3D 个人简历</small>
+          <small id="brandSub">3D 個人簡歷</small>
         </span>
       </button>
 
@@ -79,17 +79,17 @@
         <button class="round-btn" type="button" data-action="lang" aria-label="Switch to English" title="Switch to English">
           <span class="lang-glyph" id="langGlyph">EN</span>
         </button>
-        <button class="round-btn" type="button" data-action="theme" aria-label="切换昼夜" title="切换昼夜">
+        <button class="round-btn" type="button" data-action="theme" aria-label="切換晝夜" title="切換晝夜">
           <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
           <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
         </button>
-        <a class="text-btn" id="downloadBtn" href="assets/cv/Wang-Hanzhi-CV-zh.pdf" download aria-label="下载简历" title="下载简历">
+        <a class="text-btn" id="downloadBtn" href="assets/cv/Wang-Hanzhi-CV-zh.pdf" download aria-label="下載簡歷" title="下載簡歷">
           <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
-          <span id="downloadLabel">下载简历</span>
+          <span id="downloadLabel">下載簡歷</span>
         </a>
-        <button class="text-btn" type="button" data-action="reading" aria-label="看简历">
+        <button class="text-btn" type="button" data-action="reading" aria-label="看簡歷">
           <svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>
-          <span id="readingLabel">看简历</span>
+          <span id="readingLabel">看簡歷</span>
         </button>
         <button class="text-btn intro-return" type="button" data-action="intro" aria-label="回到首屏" title="回到首屏">
           <svg class="icon" aria-hidden="true"><use href="#i-cover"/></svg>
@@ -98,8 +98,8 @@
       </div>
     </header>
 
-    <nav class="rail" id="rail" aria-label="楼层导航">
-      <p class="rail-caption" id="railCaption">目录</p>
+    <nav class="rail" id="rail" aria-label="樓層導航">
+      <p class="rail-caption" id="railCaption">目錄</p>
       <ol class="rail-list" id="railList"></ol>
       <div class="rail-progress" aria-hidden="true"><span id="railProgress"></span></div>
     </nav>
@@ -111,21 +111,21 @@
           <span class="intro-cn" id="introCn">王翰芝</span>
           <span class="intro-en" id="introEn">WANG HANZHI</span>
         </h1>
-        <p class="intro-role" id="introRole">艺术科技 · 经济金融 · 品牌体验 · 前端开发 ｜ 香港</p>
-        <p class="intro-copy" id="introCopy">艺术科技与商业学硕士，经济学与金融学学士，做过前端开发、证券客户经理与国际贸易。现在想把艺术、技术和商业接到一起。</p>
+        <p class="intro-role" id="introRole">藝術科技 · 經濟金融 · 品牌體驗 · 前端開發 ｜ 香港</p>
+        <p class="intro-copy" id="introCopy">現於嶺南大學修讀藝術科技與商業理學碩士，持大邱大學經濟學與金融學學士學位。累積出口銷售、證券客戶服務、前端開發及 3D 遊戲美術經驗，具中英雙語口譯能力，並曾參與國際貿易單證與報關流程。</p>
         <div class="intro-actions">
           <button class="btn btn-primary" type="button" data-action="start">
-            <span id="startLabel">开始巡游</span>
+            <span id="startLabel">開始巡遊</span>
             <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
           </button>
-          <button class="btn btn-quiet" type="button" data-action="reading" id="readCvLabel">直接看简历</button>
+          <button class="btn btn-quiet" type="button" data-action="reading" id="readCvLabel">直接看簡歷</button>
         </div>
         <div class="intro-foot">
-          <span class="intro-status"><i></i><span id="introStatus">3D 小镇 · 可交互</span></span>
-          <span class="intro-hint" id="introHint">拖动旋转 · 按 ← → 驾驶</span>
-          <button class="sound-btn" type="button" data-action="sound" aria-label="打开环境音" title="打开环境音">
+          <span class="intro-status"><i></i><span id="introStatus">3D 小鎮 · 可交互</span></span>
+          <span class="intro-hint" id="introHint">拖動旋轉 · 按 ← → 駕駛</span>
+          <button class="sound-btn" type="button" data-action="sound" aria-label="打開環境音" title="打開環境音">
             <span class="sound-dot" aria-hidden="true"></span>
-            <span id="soundLabel">环境音</span>
+            <span id="soundLabel">環境音</span>
           </button>
         </div>
       </div>
@@ -135,7 +135,7 @@
       <div class="card-paper">
         <div class="card-head">
           <div class="card-head-main">
-            <button class="deck-btn" type="button" data-action="deck" aria-label="楼层目录" aria-haspopup="dialog" aria-controls="deck" aria-expanded="false">
+            <button class="deck-btn" type="button" data-action="deck" aria-label="樓層目錄" aria-haspopup="dialog" aria-controls="deck" aria-expanded="false">
               <svg class="icon" aria-hidden="true"><use href="#i-text"/></svg>
             </button>
             <p class="card-kicker">
@@ -164,10 +164,10 @@
     </aside>
     </main>
 
-    <div class="deck" id="deck" role="dialog" aria-modal="true" aria-label="楼层目录" aria-hidden="true">
+    <div class="deck" id="deck" role="dialog" aria-modal="true" aria-label="樓層目錄" aria-hidden="true">
       <div class="deck-scrim" data-action="closeDeck"></div>
       <div class="deck-panel">
-        <p class="deck-head" id="deckHead">楼层目录</p>
+        <p class="deck-head" id="deckHead">樓層目錄</p>
         <ol class="deck-list" id="deckList"></ol>
       </div>
     </div>
@@ -177,11 +177,11 @@
         <button class="dock-btn" type="button" data-action="prev" aria-label="上一站">
           <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
         </button>
-        <button class="dock-centre" type="button" data-action="home" aria-label="俯瞰小镇">
+        <button class="dock-centre" type="button" data-action="home" aria-label="俯瞰小鎮">
           <span class="dock-glyph"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></span>
           <span class="dock-meta">
             <small id="dockNo">00</small>
-            <strong id="dockName">个人简介</strong>
+            <strong id="dockName">個人簡介</strong>
           </span>
         </button>
         <button class="dock-btn" type="button" data-action="next" aria-label="下一站">
@@ -189,12 +189,12 @@
         </button>
       </div>
       <div class="dock-track" aria-hidden="true"><span id="dockFill"></span></div>
-      <p class="dock-hint" id="dockHint">按 ← → 驾驶</p>
+      <p class="dock-hint" id="dockHint">按 ← → 駕駛</p>
     </div>
 
     <div class="drive-dash" id="driveDash" aria-hidden="true">
       <div class="dash-bar">
-        <button class="dash-arrow" type="button" data-action="prev" id="dashPrev" aria-label="下一层">
+        <button class="dash-arrow" type="button" data-action="prev" id="dashPrev" aria-label="下一層">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="dash-gauge">
@@ -207,10 +207,10 @@
           <span class="dash-readout"><b id="dashSpeed">00</b><span>KM/H</span></span>
         </div>
         <div class="dash-copy">
-          <p class="dash-dest" id="dashDest">驶入大厅</p>
-          <p class="dash-meta" id="dashMeta">楼层 00 / 06</p>
+          <p class="dash-dest" id="dashDest">駛入大廳</p>
+          <p class="dash-meta" id="dashMeta">樓層 00 / 06</p>
         </div>
-        <button class="dash-arrow" type="button" data-action="next" id="dashNext" aria-label="上一层">
+        <button class="dash-arrow" type="button" data-action="next" id="dashNext" aria-label="上一層">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="dash-meter" aria-hidden="true"><i id="dashProgress"></i></div>
@@ -220,7 +220,7 @@
     <div class="hover-chip" id="hoverChip" aria-hidden="true">
       <span class="hover-no" id="hoverNo">01</span>
       <span id="hoverName">教育背景</span>
-      <span class="hover-go">进入 ↗</span>
+      <span class="hover-go">進入 ↗</span>
     </div>
   </div>
 
@@ -229,8 +229,8 @@
       <div class="loader-mark" aria-hidden="true">
         <svg viewBox="0 0 64 64"><path d="M32 8a24 24 0 1 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M32 19a13 13 0 1 0 13 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".5"/><circle cx="32" cy="32" r="3" fill="currentColor"/></svg>
       </div>
-      <p class="loader-title" id="loaderTitle">正在搭建小镇</p>
-      <p class="loader-sub" id="loaderSub">低多边形、螺旋路，还有一辆红色小车</p>
+      <p class="loader-title" id="loaderTitle">正在搭建小鎮</p>
+      <p class="loader-sub" id="loaderSub">低多邊形、螺旋路，還有一輛紅色小車</p>
       <div class="loader-track"><span></span></div>
     </div>
   </div>
@@ -238,12 +238,12 @@
   <div class="reader" id="reader" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="readerTitle" tabindex="-1">
     <div class="reader-bar">
       <div class="reader-brand">
-        <strong id="readerTitle">个人简历</strong>
-        <span id="readerSub">王翰芝 · 艺术科技与商业</span>
+        <strong id="readerTitle">個人簡歷</strong>
+        <span id="readerSub">王翰芝 · 藝術科技與商業</span>
       </div>
       <div class="reader-actions">
-        <button class="reader-btn" type="button" data-action="print" aria-label="打印 / 存为 PDF">
-          <svg class="icon" aria-hidden="true"><use href="#i-print"/></svg><span id="printLabel">打印 / 存为 PDF</span>
+        <button class="reader-btn" type="button" data-action="print" aria-label="打印 / 存為 PDF">
+          <svg class="icon" aria-hidden="true"><use href="#i-print"/></svg><span id="printLabel">打印 / 存為 PDF</span>
         </button>
         <button class="reader-btn reader-btn-close" type="button" data-action="closeReader" aria-label="返回 3D">
           <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span id="back3dLabel">返回 3D</span>
@@ -255,8 +255,8 @@
     </div>
   </div>
 
-  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="播放视频" tabindex="-1">
-    <button class="lightbox-close round-btn" type="button" data-action="closeLightbox" aria-label="关闭视频">
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="播放視頻" tabindex="-1">
+    <button class="lightbox-close round-btn" type="button" data-action="closeLightbox" aria-label="關閉視頻">
       <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
     </button>
     <div class="lightbox-stage">
@@ -269,9 +269,9 @@
 
   <div class="fallback" id="fallback" hidden>
     <div class="fallback-card">
-      <h2>先看文字版简历。</h2>
-      <p id="fallbackText">当前浏览器没有启用 WebGL，先以文字版展示简历。</p>
-      <button class="btn btn-primary" type="button" data-action="reading">打开简历</button>
+      <h2>先看文字版簡歷。</h2>
+      <p id="fallbackText">當前瀏覽器沒有啓用 WebGL，先以文字版展示簡歷。</p>
+      <button class="btn btn-primary" type="button" data-action="reading">打開簡歷</button>
     </div>
   </div>
 </div>

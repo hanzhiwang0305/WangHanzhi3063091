@@ -1,4 +1,4 @@
-/* 王翰芝 · 3D 个人简历 — procedural low-poly spiral town
+/* 王翰芝 · 3D 個人簡歷 — procedural low-poly spiral town
  * Built with Three.js r159 (UMD). No external models or textures:
  * every building, tree, cloud and the car is generated in code.
  */

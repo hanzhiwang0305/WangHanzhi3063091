@@ -1,4 +1,4 @@
-/* 王翰芝 · 3D 个人简历 — interface, cards, bilingual content, reading mode */
+/* 王翰芝 · 3D 個人簡歷 — interface, cards, bilingual content, reading mode */
 (function () {
   'use strict';
 
@@ -205,7 +205,7 @@
         '<span class="rail-no">' + esc(s.no) + '</span>' +
         '</button></li>';
     }
-    // 00 个人简介 sits apart from the six floors, behind a hairline.
+    // 00 個人簡介 sits apart from the six floors, behind a hairline.
     el.railList.innerHTML = railItem(CV.sections[0], 0) +
       '<li class="rail-sep" aria-hidden="true"></li>' +
       CV.sections.slice(1).map(function (s, k) { return railItem(s, k + 1); }).join('');
@@ -223,9 +223,9 @@
   // ------------------------------------------------------------------
   function applyLanguage() {
     var lang = state.lang;
-    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
     document.documentElement.dataset.lang = lang;
-    document.title = lang === 'zh' ? '王翰芝 · 3D 个人简历 | Wang Hanzhi' : 'Wang Hanzhi · 3D Curriculum Vitae';
+    document.title = lang === 'zh' ? '王翰芝 · 3D 個人簡歷 | Wang Hanzhi' : 'Wang Hanzhi · 3D Curriculum Vitae';
 
     $('brandName').textContent = lang === 'zh' ? CV.meta.nameZh : CV.meta.nameEn;
     $('brandSub').textContent = T('brandSub');
@@ -243,7 +243,7 @@
     $('readCvLabel').textContent = T('readCv');
     $('soundLabel').textContent = T('ambience');
     $('introHint').textContent = T('drag') + ' · ' + T('drive');
-    $('introStatus').textContent = lang === 'zh' ? '3D 小镇 · 可交互' : '3D town · interactive';
+    $('introStatus').textContent = lang === 'zh' ? '3D 小鎮 · 可交互' : '3D town · interactive';
 
     var downloadBtn = $('downloadBtn');
     if (downloadBtn) {
@@ -682,7 +682,7 @@
     var meta = CV.meta;
     return '<div class="profile-grid">' +
         '<div class="portrait">' +
-          '<img src="assets/img/portrait.jpg" alt="' + esc(state.lang === 'zh' ? '王翰芝的证件照' : 'Portrait photo of Wang Hanzhi') + '">' +
+          '<img src="assets/img/portrait.jpg" alt="' + esc(state.lang === 'zh' ? '王翰芝的證件照' : 'Portrait photo of Wang Hanzhi') + '">' +
           '<span class="portrait-stamp" aria-hidden="true">CV</span>' +
         '</div>' +
         '<div>' +
@@ -697,10 +697,16 @@
           return '<div class="fact-row"><span class="fact-k">' + esc(f.k) + '</span><span class="fact-v">' + esc(f.v) + '</span></div>';
         }).join('') +
       '</div>' +
+      (d.skills && d.skills.length
+        ? '<div class="profile-facts profile-skills" style="margin-top:8px">' + d.skills.map(function (s) {
+            return '<div class="fact-row"><span class="fact-k">' + esc(s.k) + '</span><span class="fact-v">' + esc(s.v) + '</span></div>';
+          }).join('') + '</div>'
+        : '') +
       '<div class="tag-row">' + d.tags.map(function (x) { return '<span class="tag">' + esc(x) + '</span>'; }).join('') + '</div>' +
       '<div class="profile-contact">' +
         '<a href="mailto:' + esc(meta.email) + '">' + icon('mail') + esc(meta.email) + '</a>' +
         '<a href="tel:' + esc(meta.phone.replace(/\s/g, '')) + '">' + icon('phone') + esc(meta.phone) + '</a>' +
+        (meta.phone2 ? '<a href="tel:' + esc(meta.phone2.replace(/\s/g, '')) + '">' + icon('phone') + esc(meta.phone2) + '</a>' : '') +
       '</div>' +
       '<div class="profile-actions">' +
         '<a class="mini-btn" href="assets/cv/Wang-Hanzhi-CV-zh.pdf" download>' + icon('download') + (state.lang === 'zh' ? '中文 CV' : 'Chinese CV') + '</a>' +
@@ -735,7 +741,7 @@
         '<span class="edu-map-route">' + esc(routeLabel) + '</span>' +
       '</div>' +
       '<div class="edu-map-canvas">' +
-        '<img class="edu-map-img-day" src="assets/img/east-asia-map.svg" alt="' + esc(lang === 'zh' ? '东亚地图：成都、韩国大邱、香港三所学校的位置' : 'East Asia map with the three campuses in Chengdu, Daegu and Hong Kong') + '">' +
+        '<img class="edu-map-img-day" src="assets/img/east-asia-map.svg" alt="' + esc(lang === 'zh' ? '東亞地圖：成都、韓國大邱、香港三所學校的位置' : 'East Asia map with the three campuses in Chengdu, Daegu and Hong Kong') + '">' +
         '<img class="edu-map-img-night" src="assets/img/east-asia-map-night.svg" alt="" aria-hidden="true">' +
         route.map(function (r, i) {
           var p = mapPoint(r.lon, r.lat);
@@ -824,11 +830,11 @@
         '<span class="award-icon">' + icon('award') + '</span>' +
         '<div><p class="award-title">' + esc(d.awardTitle) + '</p><p class="award-meta">' + esc(d.awardMeta) + '</p></div>' +
       '</div>' +
-      '<div class="group-list">' + d.groups.map(function (g) {
+      (d.groups && d.groups.length ? '<div class="group-list">' + d.groups.map(function (g) {
         return '<div class="group"><p class="group-k">' + esc(g.k) + '</p><div class="group-tags">' +
           g.v.map(function (v) { return '<span class="group-tag">' + esc(v) + '</span>'; }).join('') +
         '</div></div>';
-      }).join('') + '</div>';
+      }).join('') + '</div>' : '');
   }
 
   function contactMarkup(d) {
@@ -1003,24 +1009,30 @@
       '<p class="r-courses">' + esc(portfolio.note) + '</p></section>';
 
     var side = '';
-    side += '<section class="r-section"><div class="r-portrait"><img src="assets/img/portrait.jpg" alt="' + esc(lang === 'zh' ? '王翰芝的证件照' : 'Portrait photo of Wang Hanzhi') + '"></div>' +
+    side += '<section class="r-section"><div class="r-portrait"><img src="assets/img/portrait.jpg" alt="' + esc(lang === 'zh' ? '王翰芝的證件照' : 'Portrait photo of Wang Hanzhi') + '"></div>' +
       '<p class="r-profile-name">' + esc(meta.nameZh) + '</p>' +
       '<p class="r-profile-en">' + esc(meta.nameEn) + '</p>' +
-      '<div class="r-fact"><b>' + (lang === 'zh' ? '现在' : 'Now') + '</b><span>' + esc(lang === 'zh' ? meta.roleZh : meta.roleEn) + '</span></div>' +
-      '<div class="r-fact"><b>' + (lang === 'zh' ? '邮箱' : 'Email') + '</b><span>' + esc(meta.email) + '</span></div>' +
-      '<div class="r-fact"><b>' + (lang === 'zh' ? '电话' : 'Phone') + '</b><span>' + esc(meta.phone) + '</span></div>' +
+      '<div class="r-fact"><b>' + (lang === 'zh' ? '現在' : 'Now') + '</b><span>' + esc(prof.facts[0].v) + '</span></div>' +
+      '<div class="r-fact"><b>' + (lang === 'zh' ? '此前' : 'Before') + '</b><span>' + esc(prof.facts[1].v) + '</span></div>' +
+      '<div class="r-fact"><b>' + (lang === 'zh' ? '可入職' : 'Available') + '</b><span>' + esc(prof.availability) + '</span></div>' +
+      '<div class="r-fact"><b>' + (lang === 'zh' ? '語言' : 'Languages') + '</b><span>' + esc(prof.languages) + '</span></div>' +
+      '<div class="r-fact"><b>' + (lang === 'zh' ? '郵箱' : 'Email') + '</b><span>' + esc(meta.email) + '</span></div>' +
+      '<div class="r-fact"><b>' + (lang === 'zh' ? '電話' : 'Phone') + '</b><span>' + esc(meta.phone) + (meta.phone2 ? '<br>' + esc(meta.phone2) : '') + '</span></div>' +
       '<div class="r-tags">' + prof.tags.map(function (t) { return '<span class="r-tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
+      (prof.skills && prof.skills.length ? prof.skills.map(function (s) {
+        return '<div class="r-fact"><b>' + esc(s.k) + '</b><span>' + esc(s.v) + '</span></div>';
+      }).join('') : '') +
       '</section>';
 
     side += '<section class="r-section">' + sectionHead('05', labels.awards, 'Awards') +
       '<div class="r-award"><h3>' + esc(awards.awardTitle) + '</h3><span>' + esc(awards.awardMeta) + '</span></div>' +
-      '<div class="r-courses" style="margin-top:10px;">' + awards.groups.map(function (g) {
+      (awards.groups && awards.groups.length ? '<div class="r-courses" style="margin-top:10px;">' + awards.groups.map(function (g) {
         return '<b style="font-size:7.5px;letter-spacing:.08em;color:#8c8578;">' + esc(g.k) + '</b><br>' + esc(g.v.join(' · '));
-      }).join('<br><br>') + '</div></section>';
+      }).join('<br><br>') + '</div>' : '') + '</section>';
 
     side += '<section class="r-section">' + sectionHead('06', labels.contact, 'Contact') +
       '<div class="r-fact"><b>Email</b><span>' + esc(meta.email) + '</span></div>' +
-      '<div class="r-fact"><b>Phone</b><span>' + esc(meta.phone) + '</span></div>' +
+      '<div class="r-fact"><b>Phone</b><span>' + esc(meta.phone) + (meta.phone2 ? '<br>' + esc(meta.phone2) : '') + '</span></div>' +
       '<div class="r-fact"><b>School</b><span>' + esc(lang === 'zh' ? meta.locationZh : meta.locationEn) + '</span></div>' +
       '<p class="r-courses" style="margin-top:10px;">' + esc(contact.lead) + '</p>' +
       '</section>';
@@ -1029,9 +1041,9 @@
       '<header class="r-head"><div><h1 class="r-name">' + esc(meta.nameZh) + '</h1>' +
       '<p class="r-en">' + esc(meta.nameEn) + '</p>' +
       '<p class="r-role">' + esc(lang === 'zh' ? meta.roleZh : meta.roleEn) + '</p></div>' +
-      '<div class="r-contact">' + esc(meta.email) + '<br>' + esc(meta.phone) + '<br>' + esc(lang === 'zh' ? meta.locationZh : meta.locationEn) + '</div></header>' +
+      '<div class="r-contact">' + esc(meta.email) + '<br>' + esc(meta.phone) + (meta.phone2 ? '<br>' + esc(meta.phone2) : '') + '<br>' + esc(lang === 'zh' ? meta.locationZh : meta.locationEn) + '</div></header>' +
       '<div class="r-grid"><div class="r-main">' + main + '</div><aside class="r-side">' + side + '</aside></div>' +
-      '<footer class="r-foot"><span>' + esc(lang === 'zh' ? '王翰芝 · 个人简历' : 'Wang Hanzhi · Curriculum Vitae') + '</span><span>' + esc(lang === 'zh' ? '内容来自中英文简历' : 'Content from the Chinese and English CVs') + '</span></footer>';
+      '<footer class="r-foot"><span>' + esc(lang === 'zh' ? '王翰芝 · 個人簡歷' : 'Wang Hanzhi · Curriculum Vitae') + '</span><span>' + esc(lang === 'zh' ? '內容來自中英文簡歷' : 'Content from the Chinese and English CVs') + '</span></footer>';
   }
 
   function openReader() {
