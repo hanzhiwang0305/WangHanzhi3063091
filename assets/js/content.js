@@ -95,7 +95,11 @@ window.CV = {
       "toStop": "前往",
       "floorLabel": "樓層",
       "floorDown": "下一層",
-      "floorUp": "上一層"
+      "floorUp": "上一層",
+      "zoom": "放大",
+      "lightboxVideo": "播放視頻",
+      "lightboxImage": "查看圖片",
+      "closeLightbox": "關閉"
     },
     "en": {
       "brand": "WANG HANZHI",
@@ -174,7 +178,11 @@ window.CV = {
       "toStop": "To",
       "floorLabel": "FLOOR",
       "floorDown": "Floor down",
-      "floorUp": "Floor up"
+      "floorUp": "Floor up",
+      "zoom": "Zoom",
+      "lightboxVideo": "Video player",
+      "lightboxImage": "View image",
+      "closeLightbox": "Close"
     }
   },
   "sections": [
@@ -588,8 +596,8 @@ window.CV = {
     "portfolio": {
       "zh": {
         "eyebrow": "作品集",
-        "title": "三段 Arduino 硬件實驗。",
-        "lead": "8×8 LED 點陣、七段數碼管倒計時與計數。三段實拍，記錄麪包板上的三次練習。",
+        "title": "一座暮光樂園，和三段 Arduino 實驗。",
+        "lead": "《暮光樂園》的預告片與三張遊戲畫面，加上 8×8 LED 點陣、七段數碼管倒計時與計數的三段實拍。",
         "items": [
           {
             "no": "01",
@@ -619,12 +627,80 @@ window.CV = {
             "label": "七段數碼管 · 計數"
           }
         ],
-        "note": "三段都是相關硬件實驗記錄，不是農藥檢測系統本體。"
+        "note": "三段都是相關硬件實驗記錄，不是農藥檢測系統本體。",
+        "featured": {
+          "title": "暮光樂園",
+          "titleAlt": "TWILIGHT PARK 507",
+          "lead": "一個可以白晝入園、暮色再會的 3D 開放世界遊戲項目。預告片與截圖記錄了萬聖夜的南瓜燈、角色換裝、掃帚飛行，以及白晝與夜色下的樂園。",
+          "meta": [
+            {
+              "k": "年份",
+              "v": "2026"
+            },
+            {
+              "k": "角色",
+              "v": "遊戲項目成員"
+            },
+            {
+              "k": "工具",
+              "v": "Blender"
+            }
+          ],
+          "workLabel": "我在項目中的工作",
+          "work": [
+            "使用 Blender 製作遊戲 3D 模型，涵蓋建模及美術加工。",
+            "使用 Blender 進行場景色彩渲染，塑造 3D 環境的色調與氛圍。",
+            "作為遊戲項目成員，提供 3D 模型及場景美術成果，參與項目製作。"
+          ],
+          "trailer": {
+            "src": "assets/video/twilight-park-507-trailer.mp4",
+            "poster": "assets/video/twilight-park-507-poster.jpg",
+            "kicker": "遊戲預告片",
+            "title": "暮光樂園 · TWILIGHT PARK 507",
+            "label": "《暮光樂園》遊戲預告片",
+            "aria": "播放《暮光樂園》遊戲預告片",
+            "duration": "0:27",
+            "note": "原片約 30 秒；已剪去片尾的舊網址字卡，在夜景摩天輪處淡出。"
+          },
+          "galleryLabel": "遊戲畫面",
+          "galleryNote": "三張均為遊戲官網原始截圖，未改動畫面；圖內界面文字保留原版簡體，網站標題與圖注為繁體。",
+          "gallery": [
+            {
+              "src": "assets/img/portfolio/twilight-park-01-hero.jpg",
+              "width": 1600,
+              "height": 787,
+              "title": "暮光樂園首頁",
+              "desc": "燈火初上。夜色中的月蝕雙塔、摩天輪與南瓜燈。",
+              "alt": "《暮光樂園》官網首頁截圖：夜色裏的月蝕雙塔與拱門，前景有南瓜燈和暖色燈光。",
+              "zoom": "放大檢視暮光樂園首頁截圖"
+            },
+            {
+              "src": "assets/img/portfolio/twilight-park-02-day-night.jpg",
+              "width": 1600,
+              "height": 788,
+              "title": "白晝入園，暮色再會",
+              "desc": "同一座樂園的白晝與萬聖夜：白天的入口廣場，與掛滿燈串的夜間街道。",
+              "alt": "《暮光樂園》官網截圖：左側是白晝的入口廣場，右側是萬聖夜的燈串街道與摩天輪，下方標註「白昼 Daylight」與「万圣夜 After Dark」。",
+              "zoom": "放大檢視白晝與萬聖夜對照截圖"
+            },
+            {
+              "src": "assets/img/portfolio/twilight-park-03-gameplay.jpg",
+              "width": 1600,
+              "height": 773,
+              "title": "遊園玩法",
+              "desc": "掃帚飛行、同乘遊樂設施、湖前擂台、元素魔法、湖畔垂釣、夜間表演、結伴探索。",
+              "alt": "《暮光樂園》官網「遊園玩法」頁面截圖：身穿黃色外套、背負機械臂的角色站在圓形展台上，背景是夜色中的摩天輪；右側列出七項玩法。",
+              "zoom": "放大檢視遊園玩法截圖"
+            }
+          ]
+        },
+        "arduinoTitle": "三段 Arduino 實拍",
+        "arduinoLead": "8×8 LED 點陣、七段數碼管倒計時與計數。三段實拍，記錄麪包板上的三次練習。"
       },
       "en": {
         "eyebrow": "Portfolio",
-        "title": "Three Arduino hardware studies.",
-        "lead": "An 8×8 LED matrix, a seven-segment countdown, and a seven-segment counter. Three breadboard clips.",
+        "title": "Twilight Park, and three Arduino studies.",
+        "lead": "The Twilight Park 507 trailer and three game screenshots, plus three breadboard clips: an 8×8 LED matrix, a seven-segment countdown and a seven-segment counter.",
         "items": [
           {
             "no": "01",
@@ -654,7 +730,75 @@ window.CV = {
             "label": "Seven-segment · counter"
           }
         ],
-        "note": "All three are related hardware experiments, not the detection system itself."
+        "note": "All three are related hardware experiments, not the detection system itself.",
+        "featured": {
+          "title": "Twilight Park 507",
+          "titleAlt": "暮光樂園",
+          "lead": "A 3D open-world game project set in an amusement park that moves from daylight visits to Halloween nights. The trailer and screenshots capture the pumpkins, costume changes and broomstick flights, along with the park by day and after dark.",
+          "meta": [
+            {
+              "k": "Year",
+              "v": "2026"
+            },
+            {
+              "k": "Role",
+              "v": "Game Project Member"
+            },
+            {
+              "k": "Tools",
+              "v": "Blender"
+            }
+          ],
+          "workLabel": "What I worked on",
+          "work": [
+            "Produced 3D game models in Blender, covering modelling and art refinement.",
+            "Managed scene colour rendering in Blender to define the palette and atmosphere of the 3D environments.",
+            "Contributed 3D models and scene artwork as a member of the game project team."
+          ],
+          "trailer": {
+            "src": "assets/video/twilight-park-507-trailer.mp4",
+            "poster": "assets/video/twilight-park-507-poster.jpg",
+            "kicker": "Game trailer",
+            "title": "Twilight Park 507",
+            "label": "Twilight Park 507 — game trailer",
+            "aria": "Play the Twilight Park 507 game trailer",
+            "duration": "0:27",
+            "note": "The original runs about 30 seconds; the closing card with the old URL has been removed, and the film fades out on the night Ferris wheel."
+          },
+          "galleryLabel": "Game screenshots",
+          "galleryNote": "All three are original captures from the game website, used unmodified. Interface text inside the images remains in the original Simplified Chinese; titles and captions follow the English site.",
+          "gallery": [
+            {
+              "src": "assets/img/portfolio/twilight-park-01-hero.jpg",
+              "width": 1600,
+              "height": 787,
+              "title": "Twilight Park homepage",
+              "desc": "Lights on at dusk: the eclipse twin towers, Ferris wheel and jack-o’-lanterns.",
+              "alt": "Screenshot of the Twilight Park homepage: the eclipse twin towers and gateway at night, with jack-o’-lanterns and warm lights in the foreground.",
+              "zoom": "Zoom into the Twilight Park homepage screenshot"
+            },
+            {
+              "src": "assets/img/portfolio/twilight-park-02-day-night.jpg",
+              "width": 1600,
+              "height": 788,
+              "title": "By day, then after dark",
+              "desc": "The same park in daylight and on Halloween night: the entrance plaza by day, and the lantern-lit street after dark.",
+              "alt": "Screenshot of the Twilight Park website: a daylight entrance plaza on the left and a Halloween-night street with string lights and a Ferris wheel on the right, labelled “白昼 Daylight” and “万圣夜 After Dark”.",
+              "zoom": "Zoom into the daylight and Halloween-night comparison screenshot"
+            },
+            {
+              "src": "assets/img/portfolio/twilight-park-03-gameplay.jpg",
+              "width": 1600,
+              "height": 773,
+              "title": "Things to do in the park",
+              "desc": "Broomstick flights, riding the attractions together, the lakeside arena, elemental magic, lakeside fishing, night performances and exploring together.",
+              "alt": "Screenshot of the Twilight Park gameplay page: a character in a yellow jacket with mechanical arms stands on a round stage in front of a Ferris wheel at night, with seven activities listed on the right.",
+              "zoom": "Zoom into the gameplay screenshot"
+            }
+          ]
+        },
+        "arduinoTitle": "Three Arduino clips",
+        "arduinoLead": "An 8×8 LED matrix, a seven-segment countdown, and a seven-segment counter. Three breadboard clips."
       }
     },
     "awards": {

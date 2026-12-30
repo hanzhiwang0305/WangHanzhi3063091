@@ -105,7 +105,9 @@
     el.readerSub = $('readerSub');
     el.lightbox = $('lightbox');
     el.lightboxVideo = $('lightboxVideo');
+    el.lightboxImageHost = $('lightboxImageHost');
     el.lightboxCap = $('lightboxCap');
+    el.lightboxClose = $('lightboxClose');
     el.toast = $('toast');
     el.fallback = $('fallback');
     el.fallbackText = $('fallbackText');
@@ -310,6 +312,8 @@
     if (el.deck) el.deck.setAttribute('aria-label', T('deck'));
     var deckHead = $('deckHead');
     if (deckHead) deckHead.textContent = T('deck');
+    if (el.lightbox) el.lightbox.setAttribute('aria-label', el.lightbox.classList.contains('is-image') ? T('lightboxImage') : T('lightboxVideo'));
+    if (el.lightboxClose) el.lightboxClose.setAttribute('aria-label', T('closeLightbox'));
   }
 
   // ------------------------------------------------------------------
@@ -660,9 +664,9 @@
     updateScrollFade();
   }
 
-  function cardHeader(d) {
+  function cardHeader(d, titleClass) {
     return '<div class="card-title-block">' +
-      '<h2 class="card-title" id="cardTitle">' + esc(d.title) + '</h2>' +
+      '<h2 class="card-title' + (titleClass ? ' ' + titleClass : '') + '" id="cardTitle">' + esc(d.title) + '</h2>' +
       (d.lead ? '<p class="card-lead">' + esc(d.lead) + '</p>' : '') +
       '</div>';
   }
@@ -672,7 +676,7 @@
     if (s.id === 'education') return cardHeader(d) + mapMarkup(d) + educationMarkup(d);
     if (s.id === 'work') return cardHeader(d) + workMarkup(d);
     if (s.id === 'projects') return cardHeader(d) + projectsMarkup(d);
-    if (s.id === 'portfolio') return cardHeader(d) + portfolioMarkup(d);
+    if (s.id === 'portfolio') return cardHeader(d, 'card-title--portfolio') + portfolioMarkup(d);
     if (s.id === 'awards') return cardHeader(d) + awardsMarkup(d);
     if (s.id === 'contact') return contactMarkup(d);
     return cardHeader(d);
@@ -807,7 +811,68 @@
   }
 
   function portfolioMarkup(d) {
-    return '<div class="portfolio-grid">' + d.items.map(function (it) {
+    var f = d.featured || null;
+    var game = '';
+    if (f) {
+      var tr = f.trailer || {};
+      game = '<section class="game-feature" aria-labelledby="gameTitle">' +
+        '<div class="game-heading">' +
+          '<h3 class="game-title" id="gameTitle">' + esc(f.title) + '</h3>' +
+          (f.titleAlt ? '<p class="game-title-alt">' + esc(f.titleAlt) + '</p>' : '') +
+        '</div>' +
+        '<p class="game-lead">' + esc(f.lead) + '</p>' +
+        (f.meta && f.meta.length
+          ? '<dl class="game-meta">' + f.meta.map(function (m) {
+              return '<div class="game-meta-item"><dt>' + esc(m.k) + '</dt><dd>' + esc(m.v) + '</dd></div>';
+            }).join('') + '</dl>'
+          : '') +
+        (tr.src
+          ? '<button class="game-trailer" type="button" data-video="' + esc(tr.src) + '" data-poster="' + esc(tr.poster) + '" data-label="' + esc(tr.label) + '" aria-label="' + esc(tr.aria || (T('play') + ' ' + tr.label)) + '">' +
+              '<img class="game-trailer-poster" src="' + esc(tr.poster) + '" alt="">' +
+              '<span class="game-trailer-shade" aria-hidden="true"></span>' +
+              '<span class="game-trailer-play">' + icon('play') + '</span>' +
+              '<span class="game-trailer-info">' +
+                '<span class="game-trailer-kicker">' + esc(tr.kicker) + '</span>' +
+                '<span class="game-trailer-title">' + esc(tr.title) + '</span>' +
+              '</span>' +
+              (tr.duration ? '<span class="game-trailer-duration">' + esc(tr.duration) + '</span>' : '') +
+            '</button>' +
+            (tr.note ? '<p class="game-trailer-note">' + esc(tr.note) + '</p>' : '')
+          : '') +
+        (f.work && f.work.length
+          ? '<div class="game-work-block">' +
+              '<p class="game-work-label">' + esc(f.workLabel) + '</p>' +
+              '<ul class="game-work">' + f.work.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' +
+            '</div>'
+          : '') +
+      '</section>';
+    }
+    var gallery = '';
+    if (f && f.gallery && f.gallery.length) {
+      gallery = '<div class="game-gallery">' +
+        '<p class="game-gallery-label">' + esc(f.galleryLabel || '') + '</p>' +
+        f.gallery.map(function (g) {
+          return '<figure class="game-shot">' +
+            '<button class="game-shot-btn" type="button" data-image="' + esc(g.src) + '" data-alt="' + esc(g.alt) + '" data-label="' + esc(g.title) + '" aria-label="' + esc(g.zoom || (T('zoom') + ' ' + g.title)) + '">' +
+              '<img src="' + esc(g.src) + '" alt="' + esc(g.alt) + '"' + (g.width && g.height ? ' width="' + esc(g.width) + '" height="' + esc(g.height) + '"' : '') + ' loading="lazy" decoding="async">' +
+              '<span class="game-shot-zoom" aria-hidden="true">' + icon('zoom') + '<span>' + esc(T('zoom')) + '</span></span>' +
+            '</button>' +
+            '<figcaption class="game-shot-cap">' +
+              '<strong class="game-shot-title">' + esc(g.title) + '</strong>' +
+              '<span class="game-shot-desc">' + esc(g.desc) + '</span>' +
+            '</figcaption>' +
+          '</figure>';
+        }).join('') +
+      '</div>' +
+      (f.galleryNote ? '<p class="game-gallery-note">' + esc(f.galleryNote) + '</p>' : '');
+    }
+    var arduinoHead = d.arduinoTitle
+      ? '<div class="portfolio-subhead">' +
+          '<h3 class="portfolio-sub-title">' + esc(d.arduinoTitle) + '</h3>' +
+          (d.arduinoLead ? '<p class="portfolio-sub-lead">' + esc(d.arduinoLead) + '</p>' : '') +
+        '</div>'
+      : '';
+    return game + gallery + arduinoHead + '<div class="portfolio-grid">' + d.items.map(function (it) {
       return '<button class="portfolio-card" type="button" data-video="' + esc(it.src) + '" data-poster="' + esc(it.poster) + '" data-label="' + esc(it.label) + '" aria-label="' + esc(T('play') + ' ' + it.title) + '">' +
         '<span class="portfolio-poster">' +
           '<img src="' + esc(it.poster) + '" alt="">' +
@@ -871,6 +936,11 @@
     el.cardBody.querySelectorAll('[data-video]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         openLightbox(btn.dataset.video, btn.dataset.label, btn.dataset.poster);
+      });
+    });
+    el.cardBody.querySelectorAll('[data-image]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        openImageLightbox(btn.dataset.image, btn.dataset.alt, btn.dataset.label);
       });
     });
 
@@ -1000,7 +1070,21 @@
           '<ul class="r-ul">' + it.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></div>';
       }).join('') + '</section>';
 
+    var pf = portfolio.featured || null;
+    var pfYear = pf && pf.meta && pf.meta[0] ? pf.meta[0].v : '';
+    var pfRole = pf && pf.meta && pf.meta[1] ? pf.meta[1].v : '';
+    var pfTools = pf && pf.meta && pf.meta[2] ? pf.meta[2].v : '';
     main += '<section class="r-section">' + sectionHead('04', labels.portfolio, 'Portfolio') +
+      (pf
+        ? '<div class="r-entry r-game-entry">' +
+            '<p class="r-period">' + esc(pfYear) + '</p>' +
+            '<div class="r-org"><h3>' + esc(pf.title) + '</h3><span>' + esc(pf.titleAlt || '') + '</span></div>' +
+            '<p class="r-sub">' + esc([pfRole, pfTools].filter(Boolean).join(' · ')) + '</p>' +
+            '<p class="r-courses">' + esc(pf.lead) + '</p>' +
+            (pf.work && pf.work.length ? '<ul class="r-ul">' + pf.work.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '') +
+          '</div>'
+        : '') +
+      (portfolio.arduinoTitle ? '<p class="r-portfolio-group">' + esc(portfolio.arduinoTitle) + '</p>' : '') +
       portfolio.items.map(function (it) {
         return '<div class="r-entry"><p class="r-period">' + esc(it.no) + '</p>' +
           '<div class="r-org"><h3>' + esc(it.title) + '</h3><span>' + esc(it.kind) + '</span></div>' +
@@ -1070,24 +1154,50 @@
   // ------------------------------------------------------------------
   // Lightbox
   // ------------------------------------------------------------------
-  function openLightbox(src, label, poster) {
-    lightboxReturn = document.activeElement;
-    el.lightboxVideo.src = src;
-    if (poster) el.lightboxVideo.poster = poster;
+  function resetLightboxMedia() {
+    el.lightboxVideo.pause();
+    el.lightboxVideo.removeAttribute('src');
+    el.lightboxVideo.load();
+    el.lightboxImageHost.textContent = '';
+    el.lightboxImageHost.hidden = true;
+    el.lightbox.classList.remove('is-image');
+    el.lightbox.setAttribute('aria-label', T('lightboxVideo'));
+  }
+  function revealLightbox(label) {
     el.lightboxCap.textContent = label || '';
     el.lightbox.classList.add('is-open');
     el.lightbox.setAttribute('aria-hidden', 'false');
     el.lightbox.focus({ preventScroll: true });
+  }
+  function openLightbox(src, label, poster) {
+    lightboxReturn = document.activeElement;
+    resetLightboxMedia();
+    el.lightboxVideo.src = src;
+    if (poster) el.lightboxVideo.poster = poster; else el.lightboxVideo.removeAttribute('poster');
+    el.lightbox.setAttribute('aria-label', T('lightboxVideo'));
+    revealLightbox(label);
     var play = el.lightboxVideo.play();
     if (play && play.catch) play.catch(function () { /* autoplay may be blocked */ });
+  }
+  function openImageLightbox(src, alt, label) {
+    lightboxReturn = document.activeElement;
+    resetLightboxMedia();
+    var img = document.createElement('img');
+    img.className = 'lightbox-image';
+    img.id = 'lightboxImage';
+    img.src = src;
+    img.alt = alt || '';
+    el.lightboxImageHost.appendChild(img);
+    el.lightboxImageHost.hidden = false;
+    el.lightbox.classList.add('is-image');
+    el.lightbox.setAttribute('aria-label', T('lightboxImage'));
+    revealLightbox(label);
   }
   function closeLightbox() {
     if (!el.lightbox.classList.contains('is-open')) return;
     el.lightbox.classList.remove('is-open');
     el.lightbox.setAttribute('aria-hidden', 'true');
-    el.lightboxVideo.pause();
-    el.lightboxVideo.removeAttribute('src');
-    el.lightboxVideo.load();
+    resetLightboxMedia();
     if (lightboxReturn && lightboxReturn.focus) {
       try { lightboxReturn.focus({ preventScroll: true }); } catch (e) { /* noop */ }
     }
